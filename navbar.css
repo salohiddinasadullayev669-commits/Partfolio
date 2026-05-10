@@ -1,0 +1,186 @@
+/* =============================================
+   NAVBAR — navbar.css
+   ============================================= */
+
+/* ---- Base nav ---- */
+nav.site-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(45,27,53,0.92)  0%,
+    rgba(30,15,40,0.95)  40%,
+    rgba(60,35,25,0.92) 100%
+  );
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 72px;
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,169,110,0.15);
+}
+
+/* subtle shimmer overlay */
+nav.site-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(201,169,110,0.04) 0%,
+    transparent 50%,
+    rgba(201,169,110,0.04) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---- Logo ---- */
+.nav-logo {
+  font-family: var(--font-syne);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(201,169,110,0.6);
+  display: block;
+  animation: logo-pulse 2.5s ease-in-out infinite;
+}
+
+.nav-logo-accent {
+  color: var(--gold);
+}
+
+/* ---- Nav list ---- */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Nav link item (li) ---- */
+.nav-link-item {
+  position: relative;
+}
+
+/* hover background pill */
+.nav-link-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: rgba(201,169,110,0.08);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.nav-link-item:hover::before {
+  opacity: 1;
+}
+
+/* active underline */
+.nav-link-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background: var(--gold);
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(201,169,110,0.5);
+}
+
+/* ---- Nav link (a) ---- */
+.nav-link {
+  display: block;
+  font-family: var(--font-dm);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: rgba(245,240,232,0.65);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--gold-light);
+}
+
+.nav-link.active-link {
+  color: var(--gold);
+}
+
+/* ---- Link number prefix ---- */
+.nav-num {
+  font-family: var(--font-syne);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(201,169,110,0.5);
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+
+/* ---- CTA Button ---- */
+.nav-cta {
+  background: linear-gradient(135deg, #C9A96E 0%, #E8C87A 50%, #C9A96E 100%);
+  background-size: 200% auto;
+  font-family: var(--font-syne);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  margin-left: 1rem;
+  box-shadow: 0 2px 16px rgba(201,169,110,0.25);
+  transition: background-position 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  background-position: right center;
+  box-shadow: 0 4px 24px rgba(201,169,110,0.45);
+  transform: translateY(-1px);
+}
+
+/* =============================================
+   RESPONSIVE NAVBAR
+   ============================================= */
+@media (max-width: 900px) {
+  nav.site-nav {
+    padding: 0 1.25rem;
+  }
+
+  .nav-list {
+    display: none;
+  }
+}
