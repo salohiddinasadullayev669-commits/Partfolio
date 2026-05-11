@@ -237,16 +237,18 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  transition: transform 0.3s ease;  /* img dan photo-wrap ga ko'chdi */
 }
 
 .photo-wrap img {
-  height: 520px;
+  height: 700px;
   width: auto;
   object-fit: contain;
   object-position: bottom;
   display: block;
   filter: contrast(1.05) brightness(1.02);
   background: transparent;
+  /* transform olib tashlandi */
 }
 
 /* ---- Availability badge ---- */
